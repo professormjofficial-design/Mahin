@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b13">
+  <title>NXM Tournament | Free Fire Solo Battle Royale</title>
+  <style>
+    :root {
+      --bg: #080a12;
+      --panel: rgba(17, 21, 35, .88);
+      --muted: #a9b1c7;
+      --text: #f7f8fc;
+      --orange: #ff8a24;
+      --gold: #ffd166;
+      --cyan: #43d9ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 111, 0, .16), transparent 30rem),
+        radial-gradient(circle at 90% 35%, rgba(40, 116, 255, .16), transparent 32rem),
+        var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: 1.5px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 2px solid var(--orange); border-radius: 12px;
+      color: var(--gold); font-size: 15px; transform: skew(-7deg);
+      box-shadow: 0 0 22px rgba(255,138,36,.25);
+    }
+    .brand-name { font-size: 17px; }
+    .top-tag {
+      color: var(--gold); border: 1px solid rgba(255,209,102,.35);
+      border-radius: 999px; padding: 8px 13px; font-size: 11px;
+      letter-spacing: 1.2px; font-weight: 800;
+    }
+    .hero {
+      position: relative; overflow: hidden; min-height: 470px;
+      display: grid; align-items: center; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px; isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(5,7,13,.96) 0%, rgba(5,7,13,.78) 48%, rgba(5,7,13,.18) 100%),
+        linear-gradient(0deg, rgba(5,7,13,.65), transparent 55%),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(125deg, transparent 55%, rgba(255,111,0,.14));
+    }
+    .hero-content { padding: clamp(28px, 6vw, 68px); max-width: 690px; }
+    .eyebrow { color: var(--cyan); font-size: 12px; letter-spacing: 3px; font-weight: 900; }
+    h1 { margin: 14px 0 10px; font-size: clamp(42px, 8vw, 78px); line-height: .98; letter-spacing: -2px; }
+    h1 span { color: var(--orange); text-shadow: 0 0 30px rgba(255,138,36,.25); }
+    .hero p { color: #d0d5e3; line-height: 1.7; max-width: 490px; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 14px 21px; border-radius: 11px; font-weight: 900; font-size: 13px;
+      letter-spacing: .6px; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #15100a; background: linear-gradient(110deg, var(--gold), var(--orange)); box-shadow: 0 9px 28px rgba(255,138,36,.24); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 46px 0 18px; }
+    .section-head h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); }
+    .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .live { color: #77f0a4; font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+    .match-card {
+      display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 22px;
+      background: var(--panel); box-shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    .match-art {
+      min-height: 310px; position: relative; display: flex; align-items: end;
+      padding: 25px; background:
+        linear-gradient(0deg, rgba(5,7,13,.9), transparent 70%),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85") center/cover;
+    }
+    .art-label { background: rgba(8,10,18,.72); border: 1px solid rgba(255,255,255,.2); border-radius: 9px; padding: 9px 12px; font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+    .match-info { padding: clamp(23px, 4vw, 38px); }
+    .pill { display: inline-block; color: #17100a; background: var(--gold); padding: 7px 10px; border-radius: 6px; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+    .match-info h3 { font-size: clamp(25px, 4vw, 36px); margin: 15px 0 7px; }
+    .match-info > p { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
+    .details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin: 20px 0 24px; }
+    .detail { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 13px; }
+    .detail small { display: block; color: #8993aa; font-size: 10px; letter-spacing: 1px; margin-bottom: 7px; }
+    .detail strong { font-size: 14px; }
+    .join { width: 100%; }
+    .notice { color: #8f99af; font-size: 11px; line-height: 1.6; margin-top: 12px; text-align: center; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 55px; }
+    .feature { padding: 19px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; }
+    .feature b { display: block; margin: 8px 0 5px; font-size: 13px; }
+    .feature span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .feature-icon { font-size: 22px; }
+    footer { border-top: 1px solid rgba(255,255,255,.09); padding: 22px 0 30px; color: #8e98ae; font-size: 11px; text-align: center; }
+    @media (max-width: 720px) {
+      .hero { min-height: 430px; background-position: 58% center; }
+      .match-card { grid-template-columns: 1fr; }
+      .match-art { min-height: 230px; }
+      .features { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="NXM Tournament home">
+        <span class="brand-mark">NXM</span>
+        <span class="brand-name">NXM <span style="color:#ff8a24">TOURNAMENT</span></span>
+      </a>
+      <span class="top-tag">FREE FIRE • ESPORTS</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">WELCOME TO THE BATTLE ZONE</div>
+          <h1>NXM<br><span>TOURNAMENT</span></h1>
+          <p>তোমার স্কিল দেখাও, লড়াইয়ে নামো এবং Solo Battle Royale ম্যাচে নিজের জায়গা তৈরি করো।</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tournament">VIEW TOURNAMENT <span>↘</span></a>
+            <a class="btn btn-outline" href="https://chat.whatsapp.com/Lo8md7gcI1SBoMn3LWtC8A?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">WHATSAPP GROUP ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="tournament">
+        <div class="section-head">
+          <div>
+            <h2>চলমান টুর্নামেন্ট</h2>
+            <p>এখন একটি ম্যাচে যোগ দিতে পারবে।</p>
+          </div>
+          <span class="live">● OPEN FOR JOINING</span>
+        </div>
+
+        <article class="match-card">
+          <div class="match-art">
+            <span class="art-label">FREE FIRE BATTLE • SOLO</span>
+          </div>
+          <div class="match-info">
+            <span class="pill">SOLO BATTLE ROYALE</span>
+            <h3>Free Fire Solo Match</h3>
+            <p>BR Rank Style Battle — একা খেলো, নিজের দক্ষতায় টিকে থাকো এবং শেষ পর্যন্ত লড়াই করো।</p>
+            <div class="details">
+              <div class="detail"><small>GAME</small><strong>Free Fire</strong></div>
+              <div class="detail"><small>MODE</small><strong>Solo</strong></div>
+              <div class="detail"><small>MATCH TYPE</small><strong>Battle Royale</strong></div>
+              <div class="detail"><small>STATUS</small><strong style="color:#77f0a4">Joining Open</strong></div>
+            </div>
+            <a class="btn btn-primary join" href="https://chat.whatsapp.com/Lo8md7gcI1SBoMn3LWtC8A?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+              JOIN WHATSAPP GROUP <span>↗</span>
+            </a>
+            <div class="notice">Join বাটনে চাপ দিলে NXM Tournament-এর WhatsApp গ্রুপ খুলবে।</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="features" aria-label="Tournament highlights">
+        <div class="feature"><div class="feature-icon">⚔️</div><b>SOLO BATTLE</b><span>একজন প্লেয়ার, নিজের স্কিলেই লড়াই।</span></div>
+        <div class="feature"><div class="feature-icon">🏆</div><b>BR RANK STYLE</b><span>Battle Royale ধাঁচের প্রতিযোগিতা।</span></div>
+        <div class="feature"><div class="feature-icon">📲</div><b>WHATSAPP JOIN</b><span>এক ক্লিকেই গ্রুপে যোগ দেওয়ার ব্যবস্থা।</span></div>
+      </section>
+    </main>
+
+    <footer>© 2026 NXM TOURNAMENT. All rights reserved.<br>Fan-made tournament page. Not affiliated with or endorsed by Garena.</footer>
+  </div>
+</body>
+</html>
